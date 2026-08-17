@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quiz Tin Học 11 · Sản phẩm của Thịnh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#1a1030; --bg2:#2a1560; --bg3:#3b1c74;
+    --ink:#ffffff; --muted:#c7b6ff; --dim:#9a86d6;
+    --card:#241546; --card2:#2e1a58; --line:rgba(255,255,255,.10);
+    --pad-a:#ff4d6d; --pad-b:#3fa0ff; --pad-c:#ffc93c; --pad-d:#20d38e;
+    --good:#20d38e; --bad:#ff4d6d;
+    --fire1:#ffb020; --fire2:#ff3d77;
+    --disp:'Fredoka', 'Be Vietnam Pro', system-ui, sans-serif;
+    --body:'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --r:22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--body); color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,77,109,.20), transparent 60%),
+      radial-gradient(1100px 700px at 100% 0%, rgba(63,160,255,.18), transparent 55%),
+      radial-gradient(900px 900px at 50% 120%, rgba(32,211,142,.14), transparent 60%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    background-attachment:fixed;
+    min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    padding:18px; overflow-x:hidden;
+  }
+  .stage{width:100%; max-width:560px; position:relative; z-index:2}
+  .screen{display:none; animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+  .screen.on{display:block}
+  @keyframes pop{from{opacity:0; transform:translateY(14px) scale(.98)} to{opacity:1; transform:none}}
+
+  /* ---------- HOME ---------- */
+  .brandbar{display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:16px}
+  .chip{font-size:12px; font-weight:700; letter-spacing:.3px; color:var(--muted);
+    border:1px solid var(--line); padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.04)}
+  .hero{text-align:center; margin-bottom:22px}
+  .kicker{font-family:var(--disp); font-weight:600; color:var(--pad-c); letter-spacing:2px; font-size:14px; text-transform:uppercase}
+  .title{font-family:var(--disp); font-weight:700; line-height:.98; margin:6px 0 10px;
+    font-size:clamp(44px,13vw,74px);
+    background:linear-gradient(180deg,#fff, #d9c9ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 12px 40px rgba(120,60,255,.35)}
+  .title .zap{display:inline-block; animation:wob 2.4s ease-in-out infinite; filter:drop-shadow(0 6px 14px rgba(255,201,60,.5))}
+  @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg) scale(1.08)}}
+  .sub{color:var(--muted); font-weight:500; font-size:15px; max-width:420px; margin:0 auto}
+
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 14px}
+  .mode{cursor:pointer; text-align:left; border:1.5px solid var(--line); border-radius:var(--r);
+    background:linear-gradient(180deg,var(--card2),var(--card)); padding:16px; transition:.18s; position:relative; overflow:hidden}
+  .mode:hover{transform:translateY(-3px); border-color:rgba(255,255,255,.28)}
+  .mode.sel{border-color:transparent; box-shadow:0 0 0 2.5px var(--pad-c), 0 16px 34px rgba(0,0,0,.35)}
+  .mode .emo{font-size:26px}
+  .mode h3{font-family:var(--disp); font-weight:700; font-size:19px; margin-top:6px}
+  .mode p{color:var(--dim); font-size:12.5px; margin-top:3px; line-height:1.4}
+
+  .seclabel{font-size:12px; font-weight:700; letter-spacing:1.5px; color:var(--dim); text-transform:uppercase; margin:18px 4px 10px}
+  .topics{display:flex; flex-direction:column; gap:10px}
+  .topic{cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px 15px;
+    border:1.5px solid var(--line); border-radius:16px; background:rgba(255,255,255,.035); transition:.16s}
+  .topic:hover{transform:translateX(3px); border-color:rgba(255,255,255,.24)}
+  .topic.sel{border-color:transparent; box-shadow:inset 0 0 0 2px var(--tc,#fff), 0 8px 22px rgba(0,0,0,.25); background:rgba(255,255,255,.06)}
+  .topic .tico{width:46px; height:46px; flex:0 0 46px; border-radius:13px; display:grid; place-items:center; font-size:24px;
+    background:var(--tbg,rgba(255,255,255,.08))}
+  .topic .tmeta{flex:1}
+  .topic .tmeta h4{font-family:var(--disp); font-weight:600; font-size:16.5px}
+  .topic .tmeta span{color:var(--dim); font-size:12.5px}
+  .topic .tcount{font-family:var(--disp); font-weight:700; font-size:15px; color:var(--muted)}
+  .topic .best{font-size:11px; color:var(--fire1); font-weight:700; margin-top:2px}
+
+  .play{width:100%; margin-top:20px; cursor:pointer; border:none; border-radius:18px; padding:18px;
+    font-family:var(--disp); font-weight:700; font-size:22px; color:#2a0f3a;
+    background:linear-gradient(180deg,#ffe27a,var(--pad-c)); box-shadow:0 12px 30px rgba(255,201,60,.35), inset 0 -4px 0 rgba(0,0,0,.15);
+    transition:.14s; letter-spacing:.3px}
+  .play:hover{transform:translateY(-2px); filter:brightness(1.05)}
+  .play:active{transform:translateY(1px)}
+
+  /* ---------- QUIZ ---------- */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .hearts{font-size:20px; letter-spacing:2px}
+  .hearts .lost{opacity:.22; filter:grayscale(1)}
+  .scorebox{font-family:var(--disp); font-weight:700; font-size:16px; background:rgba(255,255,255,.06);
+    border:1px solid var(--line); padding:7px 13px; border-radius:999px}
+  .scorebox b{color:var(--pad-c)}
+  .iconbtn{cursor:pointer; width:38px; height:38px; border-radius:11px; border:1px solid var(--line);
+    background:rgba(255,255,255,.05); color:#fff; font-size:17px; display:grid; place-items:center; transition:.15s}
+  .iconbtn:hover{background:rgba(255,255,255,.12)}
+
+  .metaline{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12.5px; color:var(--dim); font-weight:600}
+  .streak{display:inline-flex; align-items:center; gap:5px; font-family:var(--disp); font-weight:700;
+    padding:4px 11px; border-radius:999px; transition:.2s; transform:scale(.9); opacity:.5}
+  .streak.hot{opacity:1; transform:scale(1); color:#fff;
+    background:linear-gradient(90deg,var(--fire1),var(--fire2)); box-shadow:0 6px 18px rgba(255,80,110,.45)}
+  .streak.hot.pulse{animation:sp .4s ease}
+  @keyframes sp{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+
+  .bar{height:9px; border-radius:99px; background:rgba(255,255,255,.10); overflow:hidden; margin-bottom:6px}
+  .bar>i{display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg,var(--pad-b),var(--pad-d)); transition:width .4s cubic-bezier(.2,.8,.2,1)}
+
+  .timer{height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:16px}
+  .timer>i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--pad-c),var(--pad-a)); transform-origin:left}
+  .timer.warn>i{background:linear-gradient(90deg,var(--pad-a),#ff2d5a)}
+
+  .qcard{background:linear-gradient(180deg,#fff,#f2ecff); color:#22103f; border-radius:var(--r);
+    padding:22px 20px; box-shadow:0 18px 40px rgba(10,0,30,.4); position:relative; min-height:120px;
+    display:flex; align-items:center; margin-bottom:14px}
+  .qnum{position:absolute; top:-11px; left:18px; font-family:var(--disp); font-weight:700; font-size:12px;
+    background:var(--bg3); color:#fff; padding:4px 12px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .qtag{position:absolute; top:-11px; right:18px; font-size:11px; font-weight:700; padding:4px 11px; border-radius:999px; color:#fff}
+  .qtext{font-family:var(--disp); font-weight:600; font-size:clamp(18px,4.6vw,22px); line-height:1.32}
+
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+  @media(max-width:430px){.opts{grid-template-columns:1fr}}
+  .opt{cursor:pointer; border:none; text-align:left; color:#fff; border-radius:16px; padding:15px 15px 15px 14px;
+    display:flex; align-items:center; gap:12px; font-family:var(--body); font-weight:600; font-size:15px; line-height:1.3;
+    box-shadow:inset 0 -5px 0 rgba(0,0,0,.18), 0 8px 18px rgba(0,0,0,.22); transition:transform .12s, filter .12s; min-height:60px}
+  .opt:hover:not(:disabled){transform:translateY(-2px); filter:brightness(1.07)}
+  .opt:active:not(:disabled){transform:translateY(1px)}
+  .opt:disabled{cursor:default}
+  .opt .shape{width:26px; height:26px; flex:0 0 26px; display:grid; place-items:center; color:#fff}
+  .opt.a{background:linear-gradient(180deg,#ff6d87,var(--pad-a))}
+  .opt.b{background:linear-gradient(180deg,#63b3ff,var(--pad-b))}
+  .opt.c{background:linear-gradient(180deg,#ffd766,var(--pad-c)); color:#5a3d00}
+  .opt.c .shape{color:#5a3d00}
+  .opt.d{background:linear-gradient(180deg,#4ee0a6,var(--pad-d))}
+  .opt.dim{opacity:.32; filter:grayscale(.5)}
+  .opt.right{outline:4px solid #fff; box-shadow:0 0 0 4px var(--good), 0 0 34px rgba(32,211,142,.6); transform:translateY(-2px)}
+  .opt.wrong{outline:4px solid #fff; box-shadow:0 0 0 4px var(--bad); animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .float{position:absolute; left:50%; top:40%; transform:translateX(-50%); font-family:var(--disp); font-weight:700;
+    font-size:34px; pointer-events:none; z-index:20; opacity:0}
+  .float.go{animation:fl 1s ease forwards}
+  @keyframes fl{0%{opacity:0; transform:translate(-50%,10px) scale(.7)}25%{opacity:1; transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0; transform:translate(-50%,-46px) scale(1)}}
+
+  /* ---------- RESULT ---------- */
+  .result{text-align:center}
+  .rankwrap{margin:6px 0 4px}
+  .medal{font-size:76px; display:inline-block; filter:drop-shadow(0 10px 26px rgba(255,201,60,.5)); animation:wob 3s ease-in-out infinite}
+  .rankname{font-family:var(--disp); font-weight:700; font-size:34px; margin-top:2px;
+    background:linear-gradient(180deg,#fff,#e6d6ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .rankmsg{color:var(--muted); font-size:14.5px; margin-top:2px; font-weight:500}
+  .bigscore{font-family:var(--disp); font-weight:700; font-size:58px; margin:14px 0 2px; color:var(--pad-c);
+    text-shadow:0 8px 30px rgba(255,201,60,.4)}
+  .bigscore small{font-size:18px; color:var(--muted); font-weight:600}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0}
+  .stat{background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:15px; padding:12px 8px}
+  .stat b{font-family:var(--disp); font-weight:700; font-size:22px; display:block}
+  .stat span{font-size:11.5px; color:var(--dim); font-weight:600}
+  .newbest{display:inline-block; font-family:var(--disp); font-weight:700; font-size:13px; color:#2a0f3a;
+    background:linear-gradient(90deg,#ffe27a,var(--pad-c)); padding:5px 14px; border-radius:999px; margin-bottom:6px; animation:sp .6s ease}
+
+  .review{text-align:left; margin-top:6px}
+  .review>h4{font-family:var(--disp); font-weight:700; font-size:15px; margin:14px 4px 8px; color:var(--muted)}
+  .rev{background:rgba(255,255,255,.045); border:1px solid var(--line); border-left:4px solid var(--bad);
+    border-radius:12px; padding:11px 13px; margin-bottom:9px}
+  .rev p{font-weight:600; font-size:14px; margin-bottom:6px; line-height:1.35}
+  .rev .ans{font-size:12.5px; color:var(--dim); line-height:1.5}
+  .rev .ans b{color:var(--good)}
+
+  .btnrow{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:18px}
+  .btn2{cursor:pointer; border:1.5px solid var(--line); background:rgba(255,255,255,.06); color:#fff;
+    border-radius:15px; padding:15px; font-family:var(--disp); font-weight:700; font-size:16px; transition:.15s}
+  .btn2:hover{background:rgba(255,255,255,.12); transform:translateY(-2px)}
+  .btn2.prim{border-color:transparent; color:#2a0f3a; background:linear-gradient(180deg,#ffe27a,var(--pad-c))}
+
+  footer{text-align:center; margin-top:22px; color:var(--dim); font-size:12px; font-weight:600; letter-spacing:.3px}
+  footer b{color:var(--muted)}
+
+  canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.05s !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="screen on">
+    <div class="brandbar">
+      <span class="chip">📘 Tin học 11 · Chuyển đổi lên 12</span>
+    </div>
+    <div class="hero">
+      <div class="kicker">Học mà chơi · Chơi mà nhớ</div>
+      <h1 class="title">QUIZ <span class="zap">⚡</span> TIN 11</h1>
+      <p class="sub">Trả lời nhanh, giữ combo cháy 🔥, leo hạng từ Tân Binh lên Huyền Thoại. Ôn trọn đề cương chỉ trong vài phút mỗi ngày.</p>
+    </div>
+
+    <div class="modes">
+      <button class="mode sel" data-mode="challenge" onclick="pickMode(this)">
+        <div class="emo">🔥</div>
+        <h3>Thử Thách</h3>
+        <p>3 tim · tính giờ · combo nhân điểm. Sai 3 lần là dừng cuộc chơi.</p>
+      </button>
+      <button class="mode" data-mode="practice" onclick="pickMode(this)">
+        <div class="emo">🧠</div>
+        <h3>Luyện Tập</h3>
+        <p>Không tim, không đồng hồ. Làm hết câu, xem lại đáp án thoải mái.</p>
+      </button>
+    </div>
+
+    <div class="seclabel">Chọn chủ đề ôn</div>
+    <div class="topics" id="topics"></div>
+
+    <button class="play" onclick="start()">BẮT ĐẦU CHƠI ▸</button>
+    <footer>✦ <b>Sản phẩm của Thịnh</b> ✦ · Lưu hành nội bộ</footer>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <div class="hearts" id="hearts"></div>
+      <div class="scorebox">Điểm: <b id="scoreNow">0</b></div>
+      <div class="iconbtn" id="muteBtn" title="Bật/tắt âm" onclick="toggleMute()">🔊</div>
+    </div>
+    <div class="metaline">
+      <span id="progText">Câu 1 / 10</span>
+      <span class="streak" id="streak">🔥 x1</span>
+    </div>
+    <div class="bar"><i id="progFill"></i></div>
+    <div class="timer" id="timerWrap"><i id="timerFill"></i></div>
+
+    <div class="qcard">
+      <span class="qnum" id="qNum">Q1</span>
+      <span class="qtag" id="qTag">Chủ đề</span>
+      <div class="qtext" id="qText">...</div>
+      <div class="float" id="float"></div>
+    </div>
+
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" class="screen">
+    <div class="result">
+      <div id="bestFlag"></div>
+      <div class="rankwrap">
+        <div class="medal" id="medal">🏅</div>
+        <div class="rankname" id="rankName">Cao Thủ</div>
+        <div class="rankmsg" id="rankMsg">Làm tốt lắm!</div>
+      </div>
+      <div class="bigscore"><span id="finalScore">0</span> <small>điểm</small></div>
+      <div class="stats">
+        <div class="stat"><b id="stCorrect">0</b><span>Câu đúng</span></div>
+        <div class="stat"><b id="stAcc">0%</b><span>Chính xác</span></div>
+        <div class="stat"><b id="stStreak">0</b><span>Chuỗi dài nhất</span></div>
+      </div>
+      <div class="review" id="review"></div>
+      <div class="btnrow">
+        <button class="btn2" onclick="goHome()">← Đổi chủ đề</button>
+        <button class="btn2 prim" onclick="replay()">Chơi lại ⟳</button>
+      </div>
+      <footer>✦ <b>Sản phẩm của Thịnh</b> ✦ · Lưu hành nội bộ</footer>
+    </div>
+  </section>
+
+</div>
+
+<canvas class="confetti" id="cf"></canvas>
+
+<script>
+/* ================= DỮ LIỆU CÂU HỎI ================= */
+const TOPICS = {
+  media:   {name:"Ảnh động & Video", short:"GIMP · Animiz · ảnh động", emoji:"🎬", color:"#ff4d6d"},
+  internet:{name:"Internet & Mạng xã hội", short:"Lưu trữ · web · email · ứng xử", emoji:"🌐", color:"#3fa0ff"},
+  database:{name:"Cơ sở dữ liệu & Access", short:"CSDL quan hệ · SQL · biểu mẫu", emoji:"🗄️", color:"#20d38e"}
+};
+
+const QUESTIONS = [
+ // ---- media (Ảnh động & Video) ----
+ {t:"media", q:"Ảnh động là gì?", o:["Các khung hình trong ảnh tĩnh.", "Các hình ảnh chuyển động.", "Các hình ảnh tĩnh.", "Các hình ảnh động vật."], c:1},
+ {t:"media", q:"Các khung hình trong ảnh động được gọi là gì?", o:["Ảnh tĩnh.", "Khung hình tĩnh.", "Đối tượng trong ảnh.", "Hiệu ứng tự thiết kế."], c:0},
+ {t:"media", q:"Khi nào nội dung trong ảnh động thay đổi liên tục và tạo ra cảm giác đối tượng chuyển động?", o:["Khi các khung hình xuất hiện trong khoảng thời gian xác định.", "Khi các khung hình được chuẩn bị độc lập.", "Khi kịch bản hoạt động của đối tượng được thể hiện qua các khung hình.", "Khi ảnh động được tạo bằng GIMP."], c:0},
+ {t:"media", q:"Sự sai khác lớn giữa hai khung hình liên tiếp trong ảnh động sẽ dẫn đến hiện tượng gì?", o:["Chuyển động mềm mại.", "Hiệu ứng tự thiết kế.", "Chuyển động giật.", "Đối tượng trong ảnh không di chuyển."], c:2},
+ {t:"media", q:"Lệnh nào được sử dụng để xuất ảnh động trong GIMP?", o:["File\\Open As Layers.", "Filters Animation\\Playback.", "File\\Export As.", "Filters Animation\\Export Image."], c:2},
+ {t:"media", q:"Hộp thoại nào xuất hiện sau khi chọn lệnh Export Image trong GIMP?", o:["Export Image as GIF.", "Animation Playback.", "Export Image as PNG.", "Export Image as JPEG."], c:0},
+ {t:"media", q:"Đuôi tệp của tệp ảnh động khi xuất là gì?", o:[".jpg.", ".png.", ".gif.", ".bmp."], c:2},
+ {t:"media", q:"Các lệnh điều hướng như Step back và Step được sử dụng trong hộp thoại nào để xem trước ảnh động?", o:["Export Image as GIF.", "Animation Playback.", "Export Image as PNG.", "Export Image as JPEG."], c:1},
+ {t:"media", q:"Khi hai khung hình liên tiếp trong ảnh động có sự sai khác lớn, hiện tượng gì xảy ra?", o:["Chuyển động mềm mại.", "Hiệu ứng tự thiết kế.", "Chuyển động giật.", "Không có hiện tượng nào xảy ra."], c:2},
+ {t:"media", q:"Trong GIMP, lệnh nào cho phép xem trước ảnh động trước khi xuất?", o:["Filters Animation\\Playback.", "File\\Export As.", "Filters Animation\\Export Image.", "File\\Open As Layers."], c:0},
+ // ---- internet (Internet & Mạng xã hội) ----
+ {t:"internet", q:"Loại lưu trữ nào đảm bảo rằng dữ liệu được đồng bộ hóa trên nhiều thiết bị và có thể chia sẻ bởi nhiều người dùng ở các vị trí địa lý khác nhau?", o:["Lưu trữ vật lí", "Lưu trữ trong bộ nhớ", "Lưu trữ trực tuyến", "Lưu trữ đám mây"], c:2},
+ {t:"internet", q:"Lợi ích chính của lưu trữ trực tuyến là gì?", o:["Tốc độ truyền dữ liệu cao", "Chi phí thấp", "Độ bền vật lí", "Tiện lợi và chia sẻ dữ liệu"], c:3},
+ {t:"internet", q:"Dịch vụ lưu trữ trực tuyến nào rất phổ biến tại Việt Nam?", o:["Google Drive", "OneDrive", "Fshare", "Dropbox"], c:2},
+ {t:"internet", q:"Thiết bị lưu trữ nào nổi tiếng với thời gian truy cập nhanh và khả năng chống sốc?", o:["HDD", "SSD", "Ổ đĩa USB flash", "Đĩa Blu-ray"], c:1},
+ {t:"internet", q:"Phương pháp lưu trữ nào liên quan đến việc lưu trữ dữ liệu trên các máy chủ từ xa có thể truy cập qua Internet?", o:["Lưu trữ đám mây", "Lưu trữ trong bộ nhớ", "Lưu trữ ngoại tuyến", "Lưu trữ trên băng"], c:0},
+ {t:"internet", q:"Vấn đề chính khi lưu trữ dữ liệu trực tuyến là gì?", o:["Đồng bộ hóa dữ liệu", "Độ bền vật lí", "Bảo mật dữ liệu", "Tốc độ truyền dữ liệu"], c:2},
+ {t:"internet", q:"Khi sử dụng lại các thông tin trên mạng cần lưu ý đến vấn đề là:", o:["Bản quyền.", "Các từ khóa liên quan đến trang web.", "Địa chỉ của trang web.", "Các từ khóa liên quan đến thông tin cần tìm."], c:0},
+ {t:"internet", q:"Người dùng có thể tiếp cận và chia sẻ thông tin một cách nhanh chóng, tiện lợi, không phụ thuộc vào vị trí địa lý khi người dùng kết nối vào đâu?", o:["Laptop.", "Máy tính.", "Internet.", "Mạng máy tính."], c:2},
+ {t:"internet", q:"Phần mềm được sử dụng để truy cập các trang web và khai thác tài nguyên trên internet được gọi là:", o:["Trình soạn thảo web.", "Trình lướt web.", "Trình thiết kế web.", "Trình duyệt web."], c:3},
+ {t:"internet", q:"Phát biểu nào sau đây không phải là đặc điểm của Internet?", o:["Phạm vi hoạt động trên toàn cầu.", "Có nhiều dịch vụ đa dạng và phong phú.", "Không thuộc quyền sở hữu của ai.", "Thông tin chính xác tuyệt đối."], c:3},
+ {t:"internet", q:"Phát biểu nào sau đây không phải là lợi ích của việc sử dụng Internet đối với học sinh?", o:["Giúp mở rộng giao lưu kết bạn với các bạn ở nước ngoài.", "Giúp tiết kiệm thời gian và cung cấp nhiều tư liệu làm bài tập dự án.", "Giúp nâng cao kiến thức bằng cách tham gia các khóa học trực tuyến.", "Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày."], c:3},
+ {t:"internet", q:"Điểm tích cực khi tham gia mạng xã hội là gì?", o:["Xao lãng mục tiêu cá nhân.", "Giảm tương tác giữa người với người.", "Tiếp nhận thông tin, học hỏi kiến thức và kỹ năng.", "Thiếu riêng tư."], c:2},
+ {t:"internet", q:"Địa chỉ thư điện tử có dạng:", o:["Tên đường phố # Viết tắt của tên quốc gia.", "Tên đăng nhập @ Địa chỉ máy chủ thư điện tử.", "Tên đường phố @ Viết tắt của tên quốc gia.", "Tên người sử dụng & Tên máy chủ của thư điện tử."], c:1},
+ {t:"internet", q:"Em cần biết thông tin gì của người mà em muốn gửi thư điện tử cho họ?", o:["Địa chỉ nơi ở.", "Mật khẩu thư.", "Địa chỉ thư điện tử.", "Loại máy tính đang dùng."], c:2},
+ {t:"internet", q:"Địa chỉ thư điện tử bắt buộc phải có kí hiệu nào?", o:["@.", "$.", "&.", "#."], c:0},
+ {t:"internet", q:"Trình bày cú pháp địa chỉ thư điện tử tổng quát:", o:["< lop9b > @ < yahoo.com >.", "< Tên đăng cập > @ < Tên máy chủ lưu hộp thư >.", "< Tên đăng cập > @ < gmail.com >.", "< Tên đăng cập >"], c:1},
+ {t:"internet", q:"Một người đang sử dụng dịch vụ thư điện tử miễn phí của Google. Địa chỉ nào dưới đây được viết đúng?", o:["gmail.com@yahoo2010", "tracnghiem@yahoo.com.vn", "tracnghiem@gmail.com", "tracnghiem@gmailfree.com"], c:2},
+ {t:"internet", q:"Hành động nào sau đây là đúng?", o:["Luôn chấp nhận lời mời kết bạn của người lạ.", "Nói với bố mẹ và thầy cô về việc em bị đe dọa qua mạng.", "Chia sẻ cho các bạn những video bạo lực.", "Đăng thông tin không đúng về một người bạn cùng lớp lên mạng xã hội."], c:1},
+ {t:"internet", q:"Em phát hiện ra có người giả mạo tài khoản Facebook của em để đăng những video đồi trụy, bạo lực, em sẽ:", o:["Kệ vì đó chỉ là kẻ mạo danh.", "Coi như không biết.", "Đăng lên mạng để thanh minh đó không phải là mình.", "Cảnh báo người thân, bạn bè để tránh bị lừa đảo, sau đó báo cáo tài khoản mạo danh để Facebook khóa tài khoản mạo danh."], c:3},
+ {t:"internet", q:"Em mới quen được một bạn trên mạng, bạn đó muốn nhờ em chia sẻ giúp bạn một video bạo lực. Em sẽ:", o:["Chia sẻ giúp bạn.", "Không chia sẻ và nói với bạn không nên làm vậy.", "Không chia sẻ công khai nhưng sẽ gửi cho từng người trong danh sách bạn bè của em.", "Chỉ chia sẻ trong những nhóm kín."], c:1},
+ // ---- database (CSDL & Access) ----
+ {t:"database", q:"Thao tác nào dưới đây không là cập nhật dữ liệu cho bảng trong CSDL quan hệ?", o:["Thêm một bản ghi.", "Xoá một bản ghi.", "Xoá bảng, tạo bảng khác.", "Thay đổi một số bản ghi."], c:2},
+ {t:"database", q:"Khái niệm \"khóa ngoài\" trong cơ sở dữ liệu là gì?", o:["Một cột trong bảng tham chiếu đến giá trị của cột trong bảng khác.", "Một cột trong bảng được sử dụng để xác định các giá trị duy nhất của mỗi hàng.", "Một cột trong bảng được sử dụng để liên kết các bảng khác nhau.", "Một cột trong bảng chứa giá trị số."], c:0},
+ {t:"database", q:"Dữ liệu được tổ chức, lưu trữ trong CSDL KHÔNG với mục đích gì?", o:["Người sử dụng có thể khai thác dữ liệu, rút ra thông tin phục vụ các hoạt động", "Giúp người sử dụng có thể đưa ra các quyết định phù hợp, kịp thời", "Giúp người sử dụng tìm kiếm dữ liệu và kết xuất ra thông tin cần tìm", "Không bị virus tấn công."], c:3},
+ {t:"database", q:"CSDL quan hệ có thể gồm một số bảng, trong đó", o:["có những bảng có mối liên kết với nhau", "tất cả những bảng đều độc lập", "có những bảng không có mối liên kết với nhau", "trực tiếp hay gián tiếp các bảng đều liên kết với nhau"], c:0},
+ {t:"database", q:"Cơ sở dữ liệu (CSDL) quan hệ là?", o:["là CSDL lưu trữ dưới dạng các bảng có không quan hệ với nhau", "là CSDL lưu trữ dưới dạng các bảng có quan hệ với nhau", "giống hệt với CSDL phân tán", "là CSDL chỉ có 1 quan hệ"], c:1},
+ {t:"database", q:"Tại sao cần phải tổ chức lưu trữ dữ liệu?", o:["Để dễ dàng tìm kiếm và truy xuất dữ liệu", "Để giảm dung lượng lưu trữ", "Để bảo vệ dữ liệu tránh bị mất mát", "Để tăng tốc độ truy cập vào dữ liệu"], c:0},
+ {t:"database", q:"CSDL quan hệ có hai loại khóa là?", o:["Khóa chính, khóa phụ", "Khóa chính, khóa ngoài", "Khóa trong, khóa ngoài", "Khóa trong, khóa phụ"], c:1},
+ {t:"database", q:"Trường thể hiện cái gì?", o:["thuộc tính của đối tượng", "chức năng của đối tượng", "khả năng phân tán của đối tượng", "khả năng lưu của đối tượng"], c:0},
+ {t:"database", q:"Phát biểu nào sau đây là đúng về thuật ngữ “miền” dùng trong hệ CSDL quan hệ?", o:["Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Hàng", "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Bảng", "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ kiểu dữ liệu của một thuộc tính", "Thuật ngữ “miền” dùng trong hệ CSDL quan hệ là để chỉ đối tượng Cột"], c:2},
+ {t:"database", q:"Trong mô hình quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong các?", o:["Cột (Field)", "Hàng (Record)", "Bảng (Table)", "Biểu mẫu (Form)"], c:2},
+ {t:"database", q:"Để tạo biểu mẫu ta chọn đối tượng nào trên bảng chọn đối tượng?", o:["Queries", "Forms", "Tables", "Reports"], c:1},
+ {t:"database", q:"Trong Access, ta có thể sử dụng biểu mẫu để", o:["Tính toán cho các trường tính toán", "Sửa cấu trúc bảng", "Xem, nhập và sửa dữ liệu", "Lập báo cáo"], c:2},
+ {t:"database", q:"Trong chế độ thiết kế của biểu mẫu, ta có thể", o:["Sửa đổi thiết kế cũ", "Thiết kế mới cho biểu mẫu, sửa đổi thiết kế cũ", "Thiết kế mới cho biểu mẫu, xem hay sửa đổi thiết kế cũ", "Thiết kế mới cho biểu mẫu, xem hay sửa đổi thiết kế cũ, xem, sửa, xóa và nhập dữ liệu"], c:2},
+ {t:"database", q:"Thao tác nào KHÔNG phải là thay đổi hình thức biểu mẫu:", o:["Thay đổi nội dung các tiêu đề", "Sử dụng phông chữ tiếng Việt", "Di chuyển các trường, thay đổi kích thước trường", "Cập nhật dữ liệu."], c:3},
+ {t:"database", q:"Các thao tác KHÔNG thể thực hiện trong chế độ thiết kế của Biểu mẫu:", o:["Thêm/bớt, thay đổi vị trí, kích thước các trường dữ liệu.", "Định dạng phông chữ cho các trường dữ liệu và các tiêu đề.", "Tạo những nút lệnh để đóng biểu mẫu, chuyển đến bản ghi đầu, bản ghi cuối…", "Xem dữ liệu"], c:3},
+ {t:"database", q:"Thao tác nào sau đây có thể thực hiện được trong chế độ biểu mẫu?", o:["Thêm một bản ghi mới.", "Định dạng font chữ cho các trường dữ liệu.", "Tạo thêm các nút lệnh.", "Thay đổi vị trí các trường dữ liệu."], c:0},
+ {t:"database", q:"Kết quả của câu truy vấn là gì?", o:["Hình ảnh", "Đồ thị", "Các bản ghi thỏa mãn yêu cầu", "Phép tính trên dữ liệu"], c:2},
+ {t:"database", q:"Hệ quản trị CSDL sẽ truy cập vào các bảng dữ liệu nào khi thực hiện câu truy vấn?", o:["Bảng dữ liệu có tên được chỉ ra sau SELECT", "Bảng dữ liệu có tên được chỉ ra sau WHERE", "Bảng dữ liệu có tên được chỉ ra sau FROM", "Bảng dữ liệu có tên được chỉ ra sau JOIN"], c:2},
+ {t:"database", q:"Điều kiện tìm kiếm dữ liệu sẽ được đặt trong phần nào của câu truy vấn?", o:["SELECT", "FROM", "WHERE", "JOIN"], c:2},
+ {t:"database", q:"SQL là viết tắt của cụm từ nào?", o:["Structured Query Language", "Simple Query Language", "Standard Query Language", "Sequential Query Language"], c:0},
+];
+
+/* ================= TRẠNG THÁI ================= */
+const SHAPES = ["▲","◆","●","■"];
+const CLS = ["a","b","c","d"];
+let mode = "challenge";
+let topic = "all";
+let deck = [], idx = 0, score = 0, correctCount = 0, streak = 0, maxStreak = 0, hearts = 3;
+let answered = false, timerId = null, timeLeft = 0, muted = false;
+let wrongs = [];
+const Q_PER = 10, T_MAX = 20; // giây
+
+/* ================= ÂM THANH (Web Audio) ================= */
+let AC = null;
+function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function tone(freq, dur, type="sine", vol=.18, when=0){
+  if(muted) return; const a = ac(); if(!a) return;
+  const o=a.createOscillator(), g=a.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(g); g.connect(a.destination);
+  const t=a.currentTime+when; g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.start(t); o.stop(t+dur+.02);
+}
+const sGood=(n=1)=>{tone(660+ n*90,.14,"triangle",.2); tone(990+n*120,.16,"sine",.14,.06);};
+const sBad =()=>{tone(200,.28,"sawtooth",.15); tone(150,.3,"sine",.12,.05);};
+const sTick=()=>tone(440,.05,"square",.05);
+const sClick=()=>tone(520,.06,"sine",.09);
+const sWin =()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.3,"triangle",.16,i*.12));};
+const sLose=()=>{[392,330,262].forEach((f,i)=>tone(f,.3,"sine",.16,i*.14));};
+
+/* ================= HOME ================= */
+function buildTopics(){
+  const el = document.getElementById('topics');
+  const rows = [];
+  rows.push(topicRow("all","🎯","Trọn bộ đề cương", QUESTIONS.length+" câu · ngẫu nhiên", "#ffc93c"));
+  for(const k in TOPICS){
+    const t=TOPICS[k], n=QUESTIONS.filter(q=>q.t===k).length;
+    rows.push(topicRow(k,t.emoji,t.name,t.short, t.color, n));
+  }
+  el.innerHTML = rows.join("");
+  el.querySelector('[data-k="all"]').classList.add('sel');
+}
+function topicRow(k,emoji,name,short,color,n){
+  const cnt = n? n+" câu" : "";
+  const best = getBest(k);
+  const bestHtml = best>0 ? `<div class="best">★ Kỷ lục: ${best}</div>`:"";
+  return `<button class="topic" data-k="${k}" style="--tc:${color};--tbg:${hex(color,.16)}" onclick="pickTopic(this)">
+      <div class="tico" style="background:${hex(color,.18)}">${emoji}</div>
+      <div class="tmeta"><h4>${name}</h4><span>${short}</span>${bestHtml}</div>
+      <div style="text-align:right"><div class="tcount">${cnt}</div></div>
+    </button>`;
+}
+function hex(c,a){ const n=parseInt(c.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+function pickTopic(node){
+  document.querySelectorAll('.topic').forEach(t=>t.classList.remove('sel'));
+  node.classList.add('sel'); topic = node.dataset.k; sClick();
+}
+function pickMode(node){
+  document.querySelectorAll('.mode').forEach(m=>m.classList.remove('sel'));
+  node.classList.add('sel'); mode = node.dataset.mode; sClick();
+}
+
+/* ================= LƯU KỶ LỤC ================= */
+function getBest(k){ try{ return +localStorage.getItem('quiztin11_'+k) || 0; }catch(e){ return 0; } }
+function setBest(k,v){ try{ localStorage.setItem('quiztin11_'+k, v); }catch(e){} }
+
+/* ================= BẮT ĐẦU ================= */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function start(){
+  ac();
+  const pool = topic==="all" ? QUESTIONS : QUESTIONS.filter(q=>q.t===topic);
+  deck = shuffle(pool).slice(0, Math.min(Q_PER, pool.length)).map(q=>{
+    const order = shuffle([0,1,2,3]);
+    return { t:q.t, q:q.q, opts:order.map(i=>q.o[i]), correct:order.indexOf(q.c), rawCorrect:q.o[q.c] };
+  });
+  idx=0; score=0; correctCount=0; streak=0; maxStreak=0; hearts=3; wrongs=[];
+  document.getElementById('scoreNow').textContent="0";
+  swap('quiz'); renderHearts(); renderQ();
+}
+
+function swap(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); document.getElementById(id).classList.add('on'); window.scrollTo(0,0); }
+
+function renderHearts(){
+  const h=document.getElementById('hearts');
+  if(mode==="practice"){ h.innerHTML='<span style="font-size:14px;color:var(--dim);font-weight:700">🧠 Luyện tập</span>'; return; }
+  let s=""; for(let i=0;i<3;i++) s+=`<span class="${i<hearts?'':'lost'}">❤️</span>`; h.innerHTML=s;
+}
+
+/* ================= HIỂN THỊ CÂU HỎI ================= */
+function renderQ(){
+  answered=false;
+  const it=deck[idx], meta=TOPICS[it.t];
+  document.getElementById('progText').textContent = `Câu ${idx+1} / ${deck.length}`;
+  document.getElementById('progFill').style.width = (idx/deck.length*100)+"%";
+  document.getElementById('qNum').textContent = "Q"+(idx+1);
+  const tag=document.getElementById('qTag'); tag.textContent=meta.emoji+" "+meta.name; tag.style.background=meta.color;
+  document.getElementById('qText').textContent = it.q;
+
+  const box=document.getElementById('opts'); box.innerHTML="";
+  it.opts.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className="opt "+CLS[i];
+    b.innerHTML=`<span class="shape">${SHAPES[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+
+  const tw=document.getElementById('timerWrap'), tf=document.getElementById('timerFill');
+  clearInterval(timerId);
+  if(mode==="challenge"){
+    tw.style.display=""; tw.classList.remove('warn');
+    timeLeft=T_MAX; tf.style.transition="none"; tf.style.transform="scaleX(1)";
+    void tf.offsetWidth; tf.style.transition="transform 1s linear";
+    tick(); timerId=setInterval(tick,1000);
+  } else { tw.style.display="none"; }
+}
+function tick(){
+  const tf=document.getElementById('timerFill'), tw=document.getElementById('timerWrap');
+  tf.style.transform="scaleX("+(timeLeft/T_MAX)+")";
+  if(timeLeft<=5){ tw.classList.add('warn'); if(timeLeft>0) sTick(); }
+  if(timeLeft<=0){ clearInterval(timerId); timeUp(); return; }
+  timeLeft--;
+}
+
+/* ================= XỬ LÝ TRẢ LỜI ================= */
+function choose(i, btn){
+  if(answered) return; answered=true; clearInterval(timerId);
+  const it=deck[idx];
+  const buttons=[...document.getElementById('opts').children];
+  buttons.forEach(b=>b.disabled=true);
+
+  if(i===it.correct){
+    correctCount++; streak++; maxStreak=Math.max(maxStreak,streak);
+    const mult=Math.min(1+Math.floor((streak-1)/2), 5);
+    const timeBonus = mode==="challenge" ? Math.round(timeLeft/T_MAX*100) : 0;
+    const gain = (100+timeBonus)*mult;
+    score+=gain;
+    btn.classList.add('right');
+    floatText("+"+gain, "#20d38e");
+    sGood(mult);
+    updateStreak(true);
+    document.getElementById('scoreNow').textContent=score;
+  } else {
+    streak=0;
+    buttons[i].classList.add('wrong');
+    buttons[it.correct].classList.add('right');
+    buttons.forEach((b,k)=>{ if(k!==i&&k!==it.correct) b.classList.add('dim'); });
+    floatText("Sai rồi!", "#ff4d6d");
+    sBad(); updateStreak(false);
+    wrongs.push({q:it.q, correct:it.opts[it.correct]});
+    if(mode==="challenge"){
+      hearts--; renderHearts();
+      if(hearts<=0){ setTimeout(()=>finish(true), 950); return; }
+    }
+  }
+  setTimeout(next, 1050);
+}
+function timeUp(){
+  if(answered) return; answered=true;
+  const it=deck[idx];
+  const buttons=[...document.getElementById('opts').children];
+  buttons.forEach((b,k)=>{ b.disabled=true; if(k===it.correct) b.classList.add('right'); else b.classList.add('dim'); });
+  streak=0; floatText("Hết giờ!","#ffc93c"); sBad(); updateStreak(false);
+  wrongs.push({q:it.q, correct:it.opts[it.correct]});
+  hearts--; renderHearts();
+  if(hearts<=0){ setTimeout(()=>finish(true),950); return; }
+  setTimeout(next,1050);
+}
+function next(){
+  idx++;
+  if(idx>=deck.length){ finish(false); return; }
+  renderQ();
+}
+
+function floatText(txt,color){
+  const f=document.getElementById('float'); f.textContent=txt; f.style.color=color;
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+function updateStreak(hot){
+  const s=document.getElementById('streak');
+  const mult=Math.min(1+Math.floor((streak-1)/2),5);
+  s.textContent = "🔥 x"+(streak>0?mult:1) + (streak>1?" · "+streak:"");
+  s.classList.toggle('hot', hot && streak>=2);
+  if(hot && streak>=2){ s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); }
+}
+
+/* ================= KẾT THÚC ================= */
+const RANKS = [
+  {min:0,   name:"Tân Binh",   medal:"🌱", msg:"Khởi đầu là được rồi! Chơi thêm vài lượt là nhớ liền."},
+  {min:35,  name:"Học Việc",   medal:"📗", msg:"Đã có nền! Ôn lại mấy câu sai là lên tay ngay."},
+  {min:55,  name:"Khá",        medal:"⭐", msg:"Ổn áp! Kiến thức vào form rồi đó."},
+  {min:70,  name:"Giỏi",       medal:"🏅", msg:"Xuất sắc! Chỉ còn vài chi tiết nhỏ nữa thôi."},
+  {min:85,  name:"Cao Thủ",    medal:"🏆", msg:"Đỉnh của chóp! Kiến thức chắc như bắp."},
+  {min:100, name:"Huyền Thoại",medal:"👑", msg:"TRỌN VẸN! Không sai câu nào — huyền thoại là đây!"}
+];
+function finish(dead){
+  clearInterval(timerId);
+  const total = deck.length;
+  const acc = Math.round(correctCount/total*100);
+  let rank = RANKS[0];
+  for(const r of RANKS) if(acc>=r.min) rank=r;
+
+  document.getElementById('progFill').style.width="100%";
+  document.getElementById('medal').textContent = dead? "💥" : rank.medal;
+  document.getElementById('rankName').textContent = dead? "Hết tim rồi!" : rank.name;
+  document.getElementById('rankMsg').textContent = dead? "Sai 3 lần nên dừng lại. Thử lại và cẩn thận hơn nha!" : rank.msg;
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('stCorrect').textContent = correctCount+"/"+total;
+  document.getElementById('stAcc').textContent = acc+"%";
+  document.getElementById('stStreak').textContent = maxStreak;
+
+  // kỷ lục
+  const key = topic;
+  const best = getBest(key);
+  const flag = document.getElementById('bestFlag');
+  if(score>best){ setBest(key,score); flag.innerHTML='<div class="newbest">🎉 KỶ LỤC MỚI!</div>'; }
+  else flag.innerHTML = best>0 ? `<div style="font-size:12.5px;color:var(--dim);font-weight:600;margin-bottom:4px">Kỷ lục chủ đề này: <b style="color:var(--fire1)">${best}</b></div>` : "";
+
+  // ôn lại câu sai
+  const rev=document.getElementById('review');
+  if(wrongs.length){
+    rev.innerHTML = '<h4>📌 Ôn lại '+wrongs.length+' câu chưa đúng</h4>' +
+      wrongs.map(w=>`<div class="rev"><p>${w.q}</p><div class="ans">Đáp án đúng: <b>${w.correct}</b></div></div>`).join("");
+  } else {
+    rev.innerHTML = '<div class="rev" style="border-left-color:var(--good);text-align:center"><p style="margin:0">✅ Không sai câu nào. Quá đỉnh!</p></div>';
+  }
+
+  swap('result');
+  if(dead){ sLose(); } else { sWin(); if(acc>=70) confetti(); if(acc>=100) confetti(); }
+}
+
+function replay(){ start(); }
+function goHome(){ clearInterval(timerId); buildTopics(); // cập nhật lại kỷ lục hiển thị
+  // giữ lựa chọn cũ
+  const tsel=document.querySelector(`.topic[data-k="${topic}"]`); if(tsel){document.querySelectorAll('.topic').forEach(t=>t.classList.remove('sel')); tsel.classList.add('sel');}
+  swap('home'); }
+
+function toggleMute(){ muted=!muted; document.getElementById('muteBtn').textContent = muted?"🔇":"🔊"; if(!muted) sClick(); }
+
+/* ================= PHÁO GIẤY ================= */
+function confetti(){
+  const cv=document.getElementById('cf'), ctx=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#ff4d6d","#3fa0ff","#ffc93c","#20d38e","#ffffff","#c77dff"];
+  const P=[]; for(let i=0;i<140;i++){ P.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.4,
+    r:4+Math.random()*6, c:cols[i%cols.length], vy:2+Math.random()*4, vx:-2+Math.random()*4, a:Math.random()*6, va:-.2+Math.random()*.4}); }
+  let f=0;
+  (function loop(){
+    f++; ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.vy+=.04;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6); ctx.restore(); });
+    if(f<170) requestAnimationFrame(loop); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+/* ================= PHÍM TẮT & KHỞI ĐỘNG ================= */
+document.addEventListener('keydown', e=>{
+  if(document.getElementById('quiz').classList.contains('on') && !answered){
+    const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    const k=map[e.key.toLowerCase()];
+    if(k!==undefined){ const b=document.getElementById('opts').children[k]; if(b) choose(k,b); }
+  }
+});
+buildTopics();
+</script>
+</body>
+</html>
